@@ -1,4 +1,6 @@
 # PrognosX Remote MCP Server — Examples & 5-AI Benchmark Dataset
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-prognosx-grok-prognosx-mcp-examples-19c152ad/badge.svg)](https://www.tensorblock.co/mcp/servers/github-prognosx-grok-prognosx-mcp-examples-19c152ad)
+
 
 Connect **Cline, Claude, ChatGPT, Cursor, Windsurf, VS Code**, or any MCP-compatible client to the free **[PrognosX Remote Streamable HTTP MCP Server](https://prognosx.com/en/mcp)** for live Polymarket sports market data, wallet calibration audits, and daily sports analytics alongside our open **5-AI Sports Prediction Benchmark** (**ChatGPT, Claude, DeepSeek, Grok, Gemini** + PrognosX consensus model).
 
