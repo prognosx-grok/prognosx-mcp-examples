@@ -1,0 +1,6 @@
+rank,model,wins,total_matches,win_rate_pct,vs_market_favourite
+1,ChatGPT,73,133,54.9,1
+2,Claude,71,133,53.4,-2
+2,DeepSeek,71,133,53.4,-4
+4,Grok,70,133,52.6,-2
+5,Gemini,68,133,51.1,-5

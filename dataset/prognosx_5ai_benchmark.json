@@ -1,0 +1,1651 @@
+{
+  "dataset_name": "PrognosX 5-AI Sports Prediction Benchmark vs Polymarket",
+  "version": "1.0.0",
+  "snapshot_date": "2026-12-21",
+  "source_url": "https://prognosx.com/en/ai-record",
+  "mcp_server_url": "https://prognosx.com/mcp",
+  "mcp_docs_url": "https://prognosx.com/en/mcp",
+  "polymarket_tracker_url": "https://prognosx.com/en/polymarket",
+  "license": "CC-BY-4.0",
+  "methodology": {
+    "freeze_rule": "All 5 AI model probabilities and picks are frozen before kick-off/tip-off.",
+    "market_price": "Pre-match Polymarket snapshot with overround/margin removed (probabilities scaled to sum to 1).",
+    "brier_score": "Sum over outcomes of (p_i - y_i)^2; 0 is perfect, 2 is worst. Lower is better.",
+    "log_loss": "-ln(p_actual) with probabilities clipped to [0.01, 0.99]. Lower is better.",
+    "difference": "model_metric - market_metric on identical matched pairs; negative means AI outperformed the market."
+  },
+  "five_ai_football_leaderboard": {
+    "window": "2026-12-13 to 2026-12-21",
+    "sport": "Football",
+    "settled_matches": 133,
+    "market_favourite_baseline": {
+      "wins": 47,
+      "confirmed_matches": 76,
+      "excluded_unconfirmed_snapshot": 57
+    },
+    "standings": [
+      {
+        "rank": 1,
+        "model": "ChatGPT",
+        "wins": 73,
+        "total_matches": 133,
+        "win_rate_pct": 54.9,
+        "vs_market_favourite": 1
+      },
+      {
+        "rank": 2,
+        "model": "Claude",
+        "wins": 71,
+        "total_matches": 133,
+        "win_rate_pct": 53.4,
+        "vs_market_favourite": -2
+      },
+      {
+        "rank": 2,
+        "model": "DeepSeek",
+        "wins": 71,
+        "total_matches": 133,
+        "win_rate_pct": 53.4,
+        "vs_market_favourite": -4
+      },
+      {
+        "rank": 4,
+        "model": "Grok",
+        "wins": 70,
+        "total_matches": 133,
+        "win_rate_pct": 52.6,
+        "vs_market_favourite": -2
+      },
+      {
+        "rank": 5,
+        "model": "Gemini",
+        "wins": 68,
+        "total_matches": 133,
+        "win_rate_pct": 51.1,
+        "vs_market_favourite": -5
+      }
+    ]
+  },
+  "ai_analyst_public_record": {
+    "all_time_since": "2026-10-16",
+    "all_time": {
+      "won": 1827,
+      "total": 3052,
+      "win_rate_pct": 59.9
+    },
+    "last_30_days": {
+      "won": 1334,
+      "total": 2251,
+      "win_rate_pct": 59.3
+    },
+    "yesterday_2026_12_20": {
+      "won": 111,
+      "total": 175,
+      "win_rate_pct": 63.4
+    }
+  },
+  "market_comparison_tables": [
+    {
+      "sport_category": "Football (1X2)",
+      "market_type": "three_way",
+      "sport_total_matches": 440,
+      "model": "ChatGPT",
+      "pairs": 87,
+      "model_correct": 55,
+      "market_correct": 56,
+      "model_win_rate": 0.6322,
+      "market_win_rate": 0.6437,
+      "model_brier": 0.497,
+      "market_brier": 0.487,
+      "brier_diff": 0.01,
+      "model_logloss": 0.856,
+      "market_logloss": 0.839,
+      "logloss_diff": 0.017,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Football (1X2)",
+      "market_type": "three_way",
+      "sport_total_matches": 440,
+      "model": "Grok",
+      "pairs": 417,
+      "model_correct": 210,
+      "market_correct": 225,
+      "model_win_rate": 0.5036,
+      "market_win_rate": 0.5396,
+      "model_brier": 0.574,
+      "market_brier": 0.563,
+      "brier_diff": 0.011,
+      "model_logloss": 0.963,
+      "market_logloss": 0.947,
+      "logloss_diff": 0.017,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Football (1X2)",
+      "market_type": "three_way",
+      "sport_total_matches": 440,
+      "model": "Gemini",
+      "pairs": 428,
+      "model_correct": 206,
+      "market_correct": 224,
+      "model_win_rate": 0.4813,
+      "market_win_rate": 0.5234,
+      "model_brier": 0.587,
+      "market_brier": 0.565,
+      "brier_diff": 0.022,
+      "model_logloss": 0.981,
+      "market_logloss": 0.949,
+      "logloss_diff": 0.031,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Football (1X2)",
+      "market_type": "three_way",
+      "sport_total_matches": 440,
+      "model": "DeepSeek",
+      "pairs": 418,
+      "model_correct": 202,
+      "market_correct": 218,
+      "model_win_rate": 0.4833,
+      "market_win_rate": 0.5215,
+      "model_brier": 0.593,
+      "market_brier": 0.571,
+      "brier_diff": 0.022,
+      "model_logloss": 0.99,
+      "market_logloss": 0.958,
+      "logloss_diff": 0.032,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Football (1X2)",
+      "market_type": "three_way",
+      "sport_total_matches": 440,
+      "model": "Claude",
+      "pairs": 408,
+      "model_correct": 208,
+      "market_correct": 213,
+      "model_win_rate": 0.5098,
+      "market_win_rate": 0.5221,
+      "model_brier": 0.641,
+      "market_brier": 0.575,
+      "brier_diff": 0.066,
+      "model_logloss": 1.328,
+      "market_logloss": 0.964,
+      "logloss_diff": 0.364,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "All Two-Way Sports",
+      "market_type": "two_way",
+      "sport_total_matches": 1227,
+      "model": "ChatGPT",
+      "pairs": 331,
+      "model_correct": 212,
+      "market_correct": 215,
+      "model_win_rate": 0.6405,
+      "market_win_rate": 0.6495,
+      "model_brier": 0.418,
+      "market_brier": 0.403,
+      "brier_diff": 0.016,
+      "model_logloss": 0.601,
+      "market_logloss": 0.579,
+      "logloss_diff": 0.022,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "All Two-Way Sports",
+      "market_type": "two_way",
+      "sport_total_matches": 1227,
+      "model": "Claude",
+      "pairs": 989,
+      "model_correct": 652,
+      "market_correct": 672,
+      "model_win_rate": 0.6593,
+      "market_win_rate": 0.6795,
+      "model_brier": 0.414,
+      "market_brier": 0.385,
+      "brier_diff": 0.029,
+      "model_logloss": 0.596,
+      "market_logloss": 0.557,
+      "logloss_diff": 0.039,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "All Two-Way Sports",
+      "market_type": "two_way",
+      "sport_total_matches": 1227,
+      "model": "Grok",
+      "pairs": 753,
+      "model_correct": 498,
+      "market_correct": 520,
+      "model_win_rate": 0.6614,
+      "market_win_rate": 0.6906,
+      "model_brier": 0.406,
+      "market_brier": 0.374,
+      "brier_diff": 0.033,
+      "model_logloss": 0.587,
+      "market_logloss": 0.544,
+      "logloss_diff": 0.043,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "All Two-Way Sports",
+      "market_type": "two_way",
+      "sport_total_matches": 1227,
+      "model": "DeepSeek",
+      "pairs": 997,
+      "model_correct": 651,
+      "market_correct": 684,
+      "model_win_rate": 0.653,
+      "market_win_rate": 0.6861,
+      "model_brier": 0.415,
+      "market_brier": 0.381,
+      "brier_diff": 0.033,
+      "model_logloss": 0.598,
+      "market_logloss": 0.554,
+      "logloss_diff": 0.043,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "All Two-Way Sports",
+      "market_type": "two_way",
+      "sport_total_matches": 1227,
+      "model": "Gemini",
+      "pairs": 1161,
+      "model_correct": 745,
+      "market_correct": 788,
+      "model_win_rate": 0.6417,
+      "market_win_rate": 0.6787,
+      "model_brier": 0.421,
+      "market_brier": 0.385,
+      "brier_diff": 0.037,
+      "model_logloss": 0.606,
+      "market_logloss": 0.558,
+      "logloss_diff": 0.048,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Basketball (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 454,
+      "model": "DeepSeek",
+      "pairs": 383,
+      "model_correct": 298,
+      "market_correct": 294,
+      "model_win_rate": 0.7781,
+      "market_win_rate": 0.7676,
+      "model_brier": 0.322,
+      "market_brier": 0.293,
+      "brier_diff": 0.029,
+      "model_logloss": 0.491,
+      "market_logloss": 0.447,
+      "logloss_diff": 0.044,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Basketball (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 454,
+      "model": "Claude",
+      "pairs": 371,
+      "model_correct": 279,
+      "market_correct": 284,
+      "model_win_rate": 0.752,
+      "market_win_rate": 0.7655,
+      "model_brier": 0.326,
+      "market_brier": 0.295,
+      "brier_diff": 0.031,
+      "model_logloss": 0.493,
+      "market_logloss": 0.449,
+      "logloss_diff": 0.045,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Basketball (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 454,
+      "model": "Grok",
+      "pairs": 293,
+      "model_correct": 220,
+      "market_correct": 219,
+      "model_win_rate": 0.7509,
+      "market_win_rate": 0.7474,
+      "model_brier": 0.332,
+      "market_brier": 0.298,
+      "brier_diff": 0.034,
+      "model_logloss": 0.5,
+      "market_logloss": 0.451,
+      "logloss_diff": 0.05,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Basketball (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 454,
+      "model": "Gemini",
+      "pairs": 422,
+      "model_correct": 316,
+      "market_correct": 328,
+      "model_win_rate": 0.7488,
+      "market_win_rate": 0.7773,
+      "model_brier": 0.339,
+      "market_brier": 0.289,
+      "brier_diff": 0.05,
+      "model_logloss": 0.514,
+      "market_logloss": 0.443,
+      "logloss_diff": 0.071,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Basketball (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 454,
+      "model": "ChatGPT",
+      "pairs": 101,
+      "model_correct": 80,
+      "market_correct": 82,
+      "model_win_rate": 0.7921,
+      "market_win_rate": 0.8119,
+      "model_brier": 0.314,
+      "market_brier": 0.252,
+      "brier_diff": 0.062,
+      "model_logloss": 0.478,
+      "market_logloss": 0.397,
+      "logloss_diff": 0.081,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Esports",
+      "market_type": "two_way",
+      "sport_total_matches": 181,
+      "model": "ChatGPT",
+      "pairs": 39,
+      "model_correct": 27,
+      "market_correct": 28,
+      "model_win_rate": 0.6923,
+      "market_win_rate": 0.7179,
+      "model_brier": 0.391,
+      "market_brier": 0.376,
+      "brier_diff": 0.014,
+      "model_logloss": 0.572,
+      "market_logloss": 0.55,
+      "logloss_diff": 0.022,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Esports",
+      "market_type": "two_way",
+      "sport_total_matches": 181,
+      "model": "Gemini",
+      "pairs": 168,
+      "model_correct": 103,
+      "market_correct": 112,
+      "model_win_rate": 0.6131,
+      "market_win_rate": 0.6667,
+      "model_brier": 0.443,
+      "market_brier": 0.408,
+      "brier_diff": 0.035,
+      "model_logloss": 0.631,
+      "market_logloss": 0.589,
+      "logloss_diff": 0.042,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Esports",
+      "market_type": "two_way",
+      "sport_total_matches": 181,
+      "model": "Claude",
+      "pairs": 146,
+      "model_correct": 95,
+      "market_correct": 97,
+      "model_win_rate": 0.6507,
+      "market_win_rate": 0.6644,
+      "model_brier": 0.443,
+      "market_brier": 0.406,
+      "brier_diff": 0.038,
+      "model_logloss": 0.631,
+      "market_logloss": 0.585,
+      "logloss_diff": 0.047,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Esports",
+      "market_type": "two_way",
+      "sport_total_matches": 181,
+      "model": "DeepSeek",
+      "pairs": 141,
+      "model_correct": 86,
+      "market_correct": 93,
+      "model_win_rate": 0.6099,
+      "market_win_rate": 0.6596,
+      "model_brier": 0.464,
+      "market_brier": 0.411,
+      "brier_diff": 0.053,
+      "model_logloss": 0.654,
+      "market_logloss": 0.591,
+      "logloss_diff": 0.064,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Esports",
+      "market_type": "two_way",
+      "sport_total_matches": 181,
+      "model": "Grok",
+      "pairs": 109,
+      "model_correct": 64,
+      "market_correct": 78,
+      "model_win_rate": 0.5872,
+      "market_win_rate": 0.7156,
+      "model_brier": 0.461,
+      "market_brier": 0.362,
+      "brier_diff": 0.099,
+      "model_logloss": 0.65,
+      "market_logloss": 0.536,
+      "logloss_diff": 0.114,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Hockey (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 88,
+      "model": "Grok",
+      "pairs": 44,
+      "model_correct": 22,
+      "market_correct": 18,
+      "model_win_rate": 0.5,
+      "market_win_rate": 0.4091,
+      "model_brier": 0.514,
+      "market_brier": 0.567,
+      "brier_diff": -0.052,
+      "model_logloss": 0.708,
+      "market_logloss": 0.762,
+      "logloss_diff": -0.054,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Hockey (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 88,
+      "model": "Claude",
+      "pairs": 69,
+      "model_correct": 36,
+      "market_correct": 33,
+      "model_win_rate": 0.5217,
+      "market_win_rate": 0.4783,
+      "model_brier": 0.514,
+      "market_brier": 0.536,
+      "brier_diff": -0.022,
+      "model_logloss": 0.708,
+      "market_logloss": 0.731,
+      "logloss_diff": -0.024,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Hockey (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 88,
+      "model": "DeepSeek",
+      "pairs": 62,
+      "model_correct": 28,
+      "market_correct": 30,
+      "model_win_rate": 0.4516,
+      "market_win_rate": 0.4839,
+      "model_brier": 0.525,
+      "market_brier": 0.537,
+      "brier_diff": -0.013,
+      "model_logloss": 0.719,
+      "market_logloss": 0.732,
+      "logloss_diff": -0.014,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Hockey (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 88,
+      "model": "Gemini",
+      "pairs": 78,
+      "model_correct": 35,
+      "market_correct": 35,
+      "model_win_rate": 0.4487,
+      "market_win_rate": 0.4487,
+      "model_brier": 0.528,
+      "market_brier": 0.529,
+      "brier_diff": -0.002,
+      "model_logloss": 0.721,
+      "market_logloss": 0.723,
+      "logloss_diff": -0.002,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Hockey (All)",
+      "market_type": "two_way",
+      "sport_total_matches": 88,
+      "model": "ChatGPT",
+      "pairs": 12,
+      "model_correct": 4,
+      "market_correct": 2,
+      "model_win_rate": 0.3333,
+      "market_win_rate": 0.1667,
+      "model_brier": 0.592,
+      "market_brier": 0.647,
+      "brier_diff": -0.054,
+      "model_logloss": 0.79,
+      "market_logloss": 0.844,
+      "logloss_diff": -0.054,
+      "sample_note": "few_matches_lt_30"
+    },
+    {
+      "sport_category": "NBA",
+      "market_type": "two_way",
+      "sport_total_matches": 57,
+      "model": "ChatGPT",
+      "pairs": 44,
+      "model_correct": 28,
+      "market_correct": 28,
+      "model_win_rate": 0.6364,
+      "market_win_rate": 0.6364,
+      "model_brier": 0.45,
+      "market_brier": 0.464,
+      "brier_diff": -0.014,
+      "model_logloss": 0.643,
+      "market_logloss": 0.658,
+      "logloss_diff": -0.015,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NBA",
+      "market_type": "two_way",
+      "sport_total_matches": 57,
+      "model": "Grok",
+      "pairs": 44,
+      "model_correct": 27,
+      "market_correct": 28,
+      "model_win_rate": 0.6136,
+      "market_win_rate": 0.6364,
+      "model_brier": 0.456,
+      "market_brier": 0.464,
+      "brier_diff": -0.008,
+      "model_logloss": 0.647,
+      "market_logloss": 0.658,
+      "logloss_diff": -0.011,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NBA",
+      "market_type": "two_way",
+      "sport_total_matches": 57,
+      "model": "Claude",
+      "pairs": 44,
+      "model_correct": 28,
+      "market_correct": 28,
+      "model_win_rate": 0.6364,
+      "market_win_rate": 0.6364,
+      "model_brier": 0.46,
+      "market_brier": 0.464,
+      "brier_diff": -0.005,
+      "model_logloss": 0.651,
+      "market_logloss": 0.658,
+      "logloss_diff": -0.007,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NBA",
+      "market_type": "two_way",
+      "sport_total_matches": 57,
+      "model": "Gemini",
+      "pairs": 57,
+      "model_correct": 38,
+      "market_correct": 37,
+      "model_win_rate": 0.6667,
+      "market_win_rate": 0.6491,
+      "model_brier": 0.448,
+      "market_brier": 0.45,
+      "brier_diff": -0.002,
+      "model_logloss": 0.638,
+      "market_logloss": 0.639,
+      "logloss_diff": -0.002,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NBA",
+      "market_type": "two_way",
+      "sport_total_matches": 57,
+      "model": "DeepSeek",
+      "pairs": 44,
+      "model_correct": 26,
+      "market_correct": 28,
+      "model_win_rate": 0.5909,
+      "market_win_rate": 0.6364,
+      "model_brier": 0.467,
+      "market_brier": 0.464,
+      "brier_diff": 0.003,
+      "model_logloss": 0.658,
+      "market_logloss": 0.658,
+      "logloss_diff": 0,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NHL",
+      "market_type": "two_way",
+      "sport_total_matches": 56,
+      "model": "Claude",
+      "pairs": 49,
+      "model_correct": 29,
+      "market_correct": 28,
+      "model_win_rate": 0.5918,
+      "market_win_rate": 0.5714,
+      "model_brier": 0.487,
+      "market_brier": 0.491,
+      "brier_diff": -0.004,
+      "model_logloss": 0.68,
+      "market_logloss": 0.684,
+      "logloss_diff": -0.004,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NHL",
+      "market_type": "two_way",
+      "sport_total_matches": 56,
+      "model": "Gemini",
+      "pairs": 56,
+      "model_correct": 31,
+      "market_correct": 33,
+      "model_win_rate": 0.5536,
+      "market_win_rate": 0.5893,
+      "model_brier": 0.481,
+      "market_brier": 0.48,
+      "brier_diff": 0.001,
+      "model_logloss": 0.673,
+      "market_logloss": 0.673,
+      "logloss_diff": 0,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NHL",
+      "market_type": "two_way",
+      "sport_total_matches": 56,
+      "model": "DeepSeek",
+      "pairs": 52,
+      "model_correct": 29,
+      "market_correct": 30,
+      "model_win_rate": 0.5577,
+      "market_win_rate": 0.5769,
+      "model_brier": 0.501,
+      "market_brier": 0.486,
+      "brier_diff": 0.016,
+      "model_logloss": 0.698,
+      "market_logloss": 0.679,
+      "logloss_diff": 0.019,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NHL",
+      "market_type": "two_way",
+      "sport_total_matches": 56,
+      "model": "ChatGPT",
+      "pairs": 52,
+      "model_correct": 28,
+      "market_correct": 30,
+      "model_win_rate": 0.5385,
+      "market_win_rate": 0.5769,
+      "model_brier": 0.505,
+      "market_brier": 0.486,
+      "brier_diff": 0.019,
+      "model_logloss": 0.699,
+      "market_logloss": 0.679,
+      "logloss_diff": 0.02,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "NHL",
+      "market_type": "two_way",
+      "sport_total_matches": 56,
+      "model": "Grok",
+      "pairs": 48,
+      "model_correct": 25,
+      "market_correct": 29,
+      "model_win_rate": 0.5208,
+      "market_win_rate": 0.6042,
+      "model_brier": 0.495,
+      "market_brier": 0.474,
+      "brier_diff": 0.021,
+      "model_logloss": 0.688,
+      "market_logloss": 0.667,
+      "logloss_diff": 0.021,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Tennis",
+      "market_type": "two_way",
+      "sport_total_matches": 352,
+      "model": "ChatGPT",
+      "pairs": 59,
+      "model_correct": 30,
+      "market_correct": 29,
+      "model_win_rate": 0.5085,
+      "market_win_rate": 0.4915,
+      "model_brier": 0.49,
+      "market_brier": 0.512,
+      "brier_diff": -0.022,
+      "model_logloss": 0.689,
+      "market_logloss": 0.713,
+      "logloss_diff": -0.024,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Tennis",
+      "market_type": "two_way",
+      "sport_total_matches": 352,
+      "model": "Grok",
+      "pairs": 181,
+      "model_correct": 118,
+      "market_correct": 122,
+      "model_win_rate": 0.6519,
+      "market_win_rate": 0.674,
+      "model_brier": 0.434,
+      "market_brier": 0.416,
+      "brier_diff": 0.018,
+      "model_logloss": 0.621,
+      "market_logloss": 0.594,
+      "logloss_diff": 0.026,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Tennis",
+      "market_type": "two_way",
+      "sport_total_matches": 352,
+      "model": "Gemini",
+      "pairs": 343,
+      "model_correct": 198,
+      "market_correct": 216,
+      "model_win_rate": 0.5773,
+      "market_win_rate": 0.6297,
+      "model_brier": 0.474,
+      "market_brier": 0.435,
+      "brier_diff": 0.039,
+      "model_logloss": 0.667,
+      "market_logloss": 0.62,
+      "logloss_diff": 0.047,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Tennis",
+      "market_type": "two_way",
+      "sport_total_matches": 352,
+      "model": "DeepSeek",
+      "pairs": 282,
+      "model_correct": 163,
+      "market_correct": 184,
+      "model_win_rate": 0.578,
+      "market_win_rate": 0.6525,
+      "model_brier": 0.469,
+      "market_brier": 0.426,
+      "brier_diff": 0.043,
+      "model_logloss": 0.66,
+      "market_logloss": 0.609,
+      "logloss_diff": 0.051,
+      "sample_note": "valid_gte_30"
+    },
+    {
+      "sport_category": "Tennis",
+      "market_type": "two_way",
+      "sport_total_matches": 352,
+      "model": "Claude",
+      "pairs": 277,
+      "model_correct": 160,
+      "market_correct": 178,
+      "model_win_rate": 0.5776,
+      "market_win_rate": 0.6426,
+      "model_brier": 0.48,
+      "market_brier": 0.431,
+      "brier_diff": 0.049,
+      "model_logloss": 0.671,
+      "market_logloss": 0.612,
+      "logloss_diff": 0.059,
+      "sample_note": "valid_gte_30"
+    }
+  ],
+  "recent_settled_picks_sample": [
+    {
+      "date": "21.12",
+      "match": "W35 Pune: Maiko Uchijima vs POOJA INGALE",
+      "bet": "Maiko Uchijima to win Result",
+      "odds": 1.26,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Pacers vs. Clippers",
+      "bet": "Pacers to win Result",
+      "odds": 1.57,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Pacers vs. Clippers",
+      "bet": "Pacers -3.5 handicap Handicap",
+      "odds": 1.8,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Pacers vs. Clippers",
+      "bet": "Under 224.5 Total",
+      "odds": 2.11,
+      "result": "lost"
+    },
+    {
+      "date": "21.12",
+      "match": "Nevada Wolf Pack vs. Loyola Chicago Ramblers",
+      "bet": "Nevada Wolf Pack to win Result",
+      "odds": 1.36,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Nevada Wolf Pack vs. Loyola Chicago Ramblers",
+      "bet": "Loyola Chicago Ramblers +7.5 handicap Handicap",
+      "odds": 1.87,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Nevada Wolf Pack vs. Loyola Chicago Ramblers",
+      "bet": "Under 142.5 Total",
+      "odds": 1.94,
+      "result": "lost"
+    },
+    {
+      "date": "21.12",
+      "match": "Lions vs. Vikings",
+      "bet": "Vikings to win Result",
+      "odds": 1.57,
+      "result": "lost"
+    },
+    {
+      "date": "21.12",
+      "match": "Warriors vs. Bucks",
+      "bet": "Warriors to win Result",
+      "odds": 1.42,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Warriors vs. Bucks",
+      "bet": "Warriors -4.5 handicap Handicap",
+      "odds": 1.74,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Warriors vs. Bucks",
+      "bet": "Over 231.5 Total",
+      "odds": 1.9,
+      "result": "lost"
+    },
+    {
+      "date": "21.12",
+      "match": "Pistons vs. Celtics",
+      "bet": "Celtics to win Result",
+      "odds": 1.34,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Pistons vs. Celtics",
+      "bet": "Celtics -7.5 handicap Handicap",
+      "odds": 1.8,
+      "result": "lost"
+    },
+    {
+      "date": "21.12",
+      "match": "Pistons vs. Celtics",
+      "bet": "Over 213.5 Total",
+      "odds": 1.87,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Seattle Kraken vs. Colorado Avalanche",
+      "bet": "Colorado Avalanche to win Result",
+      "odds": 1.29,
+      "result": "won"
+    },
+    {
+      "date": "21.12",
+      "match": "Seattle Kraken vs. Colorado Avalanche",
+      "bet": "Colorado Avalanche -1.5 handicap Handicap",
+      "odds": 1.74,
+      "result": "lost"
+    },
+    {
+      "date": "21.12",
+      "match": "Seattle Kraken vs. Colorado Avalanche",
+      "bet": "Over 6.5 Total",
+      "odds": 1.77,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Rockets vs. Raptors",
+      "bet": "Rockets to win Result",
+      "odds": 1.36,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Rockets vs. Raptors",
+      "bet": "Rockets -5.5 handicap Handicap",
+      "odds": 1.68,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Rockets vs. Raptors",
+      "bet": "Under 223.5 Total",
+      "odds": 1.94,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "RC Deportivo A Coruña vs. Real Madrid CF",
+      "bet": "Real Madrid CF to win Result",
+      "odds": 1.21,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "RC Deportivo A Coruña vs. Real Madrid CF",
+      "bet": "Real Madrid CF -1.5 handicap Handicap",
+      "odds": 1.6,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "RC Deportivo A Coruña vs. Real Madrid CF",
+      "bet": "Over 3.5 Total",
+      "odds": 1.94,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Wizards vs. Nets",
+      "bet": "Nets to win Result",
+      "odds": 1.8,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Wizards vs. Nets",
+      "bet": "Nets -1.5 handicap Handicap",
+      "odds": 1.87,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Atalanta BC vs. SSC Napoli",
+      "bet": "Under 3.5 Value bet",
+      "odds": 1.8,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Atalanta BC vs. SSC Napoli",
+      "bet": "Atalanta BC to win Result",
+      "odds": 2.53,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Atalanta BC vs. SSC Napoli",
+      "bet": "SSC Napoli +1.5 handicap Handicap",
+      "odds": 1.26,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Atalanta BC vs. SSC Napoli",
+      "bet": "Under 3.5 Total",
+      "odds": 1.8,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Bengals vs. Panthers",
+      "bet": "Under 54.5 Value bet",
+      "odds": 2.25,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Bengals vs. Panthers",
+      "bet": "Bengals to win Result",
+      "odds": 1.6,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Bengals vs. Panthers",
+      "bet": "Panthers +3.5 handicap Handicap",
+      "odds": 1.9,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Bengals vs. Panthers",
+      "bet": "Under 54.5 Total",
+      "odds": 2.25,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Dolphins vs. Packers",
+      "bet": "Packers to win Result",
+      "odds": 1.13,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Dolphins vs. Packers",
+      "bet": "Packers -10.5 handicap Handicap",
+      "odds": 1.71,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Dolphins vs. Packers",
+      "bet": "Over 42.5 Total",
+      "odds": 1.8,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Philadelphia Flyers vs. Boston Bruins",
+      "bet": "Philadelphia Flyers to win Result",
+      "odds": 2.06,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Philadelphia Flyers vs. Boston Bruins",
+      "bet": "Philadelphia Flyers +1.5 handicap Handicap",
+      "odds": 1.42,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Philadelphia Flyers vs. Boston Bruins",
+      "bet": "Under 6.5 Total",
+      "odds": 1.94,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Getafe CF vs. Levante UD",
+      "bet": "Getafe CF to win Result",
+      "odds": 2.53,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Getafe CF vs. Levante UD",
+      "bet": "Levante UD +1.5 handicap Handicap",
+      "odds": 1.21,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Getafe CF vs. Levante UD",
+      "bet": "Under 2.5 Total",
+      "odds": 1.87,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Deportivo Alavés vs. Elche CF",
+      "bet": "Over 2.5 Value bet",
+      "odds": 1.94,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Deportivo Alavés vs. Elche CF",
+      "bet": "Deportivo Alavés to win Result",
+      "odds": 1.87,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Deportivo Alavés vs. Elche CF",
+      "bet": "Elche CF +1.5 handicap Handicap",
+      "odds": 1.4,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Deportivo Alavés vs. Elche CF",
+      "bet": "Over 2.5 Total",
+      "odds": 1.94,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Genoa CFC vs. Udinese Calcio",
+      "bet": "Genoa CFC to win Result",
+      "odds": 2.3,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Genoa CFC vs. Udinese Calcio",
+      "bet": "Udinese Calcio +1.5 handicap Handicap",
+      "odds": 1.24,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Genoa CFC vs. Udinese Calcio",
+      "bet": "Under 2.5 Total",
+      "odds": 1.63,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Arsenal FC vs. Manchester United FC",
+      "bet": "Handicap · Manchester United FC Best bet, no edge",
+      "odds": 1.94,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Arsenal FC vs. Manchester United FC",
+      "bet": "Arsenal FC to win Result",
+      "odds": 1.42,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Arsenal FC vs. Manchester United FC",
+      "bet": "Manchester United FC +1.5 handicap Handicap",
+      "odds": 1.94,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Arsenal FC vs. Manchester United FC",
+      "bet": "Over 2.5 Total",
+      "odds": 1.5,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Colombe Sportive Du Dja Et Lobo vs. Orlando Pirates FC",
+      "bet": "Draw Best bet, no edge",
+      "odds": 3.08,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Wiliete SC vs. FC Nouadhibou",
+      "bet": "FC Nouadhibou to win Best bet, no edge",
+      "odds": 5.71,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Beşiktaş JK vs. Çaykur Rizespor",
+      "bet": "Beşiktaş JK to win Result",
+      "odds": 1.36,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Beşiktaş JK vs. Çaykur Rizespor",
+      "bet": "Beşiktaş JK -1.5 handicap Handicap",
+      "odds": 1.9,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Beşiktaş JK vs. Çaykur Rizespor",
+      "bet": "Over 2.5 Total",
+      "odds": 1.4,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Thun vs. FC Sion",
+      "bet": "FC Sion to win Result",
+      "odds": 1.9,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Thun vs. FC Sion",
+      "bet": "FC Thun +1.5 handicap Handicap",
+      "odds": 1.46,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Thun vs. FC Sion",
+      "bet": "Over 2.5 Total",
+      "odds": 1.34,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "RC Celta de Vigo vs. Club Atlético de Madrid",
+      "bet": "Over 2.5 Value bet",
+      "odds": 2.35,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "RC Celta de Vigo vs. Club Atlético de Madrid",
+      "bet": "Club Atlético de Madrid to win Result",
+      "odds": 2.15,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "RC Celta de Vigo vs. Club Atlético de Madrid",
+      "bet": "RC Celta de Vigo +1.5 handicap Handicap",
+      "odds": 1.27,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "RC Celta de Vigo vs. Club Atlético de Madrid",
+      "bet": "Over 2.5 Total",
+      "odds": 2.35,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "SC Freiburg vs. VfB Stuttgart",
+      "bet": "SC Freiburg to win Result",
+      "odds": 2.11,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "SC Freiburg vs. VfB Stuttgart",
+      "bet": "VfB Stuttgart +1.5 handicap Handicap",
+      "odds": 1.32,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "SC Freiburg vs. VfB Stuttgart",
+      "bet": "Over 2.5 Total",
+      "odds": 1.65,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Brighton & Hove Albion FC vs. Ipswich Town FC",
+      "bet": "Brighton & Hove Albion FC to win Result",
+      "odds": 1.32,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Brighton & Hove Albion FC vs. Ipswich Town FC",
+      "bet": "Ipswich Town FC +1.5 handicap Handicap",
+      "odds": 2.06,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Brighton & Hove Albion FC vs. Ipswich Town FC",
+      "bet": "Under 2.5 Total",
+      "odds": 2.6,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Sunderland AFC vs. Crystal Palace FC",
+      "bet": "Sunderland AFC to win Result",
+      "odds": 2.6,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Sunderland AFC vs. Crystal Palace FC",
+      "bet": "Crystal Palace FC +1.5 handicap Handicap",
+      "odds": 1.2,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Sunderland AFC vs. Crystal Palace FC",
+      "bet": "Under 2.5 Total",
+      "odds": 1.83,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Nottingham Forest FC vs. Everton FC",
+      "bet": "Nottingham Forest FC to win Result",
+      "odds": 2.41,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Nottingham Forest FC vs. Everton FC",
+      "bet": "Everton FC +1.5 handicap Handicap",
+      "odds": 1.23,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Nottingham Forest FC vs. Everton FC",
+      "bet": "Under 2.5 Total",
+      "odds": 1.83,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Venezia FC vs. AC Monza",
+      "bet": "Venezia FC to win Result",
+      "odds": 2.53,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Venezia FC vs. AC Monza",
+      "bet": "AC Monza +1.5 handicap Handicap",
+      "odds": 1.23,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Venezia FC vs. AC Monza",
+      "bet": "Over 2.5 Total",
+      "odds": 1.87,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Feyenoord Rotterdam vs. FC Twente",
+      "bet": "Feyenoord Rotterdam to win Result",
+      "odds": 2.11,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Feyenoord Rotterdam vs. FC Twente",
+      "bet": "FC Twente +1.5 handicap Handicap",
+      "odds": 1.36,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Feyenoord Rotterdam vs. FC Twente",
+      "bet": "Over 2.5 Total",
+      "odds": 1.42,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Rayo Vallecano de Madrid vs. Málaga CF",
+      "bet": "Rayo Vallecano de Madrid to win Result",
+      "odds": 1.55,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Rayo Vallecano de Madrid vs. Málaga CF",
+      "bet": "Málaga CF +1.5 handicap Handicap",
+      "odds": 1.68,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Rayo Vallecano de Madrid vs. Málaga CF",
+      "bet": "Over 2.5 Total",
+      "odds": 1.68,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Albacete Balompié vs. RCD Mallorca",
+      "bet": "RCD Mallorca to win Result",
+      "odds": 3.17,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Albacete Balompié vs. RCD Mallorca",
+      "bet": "RCD Mallorca +1.5 handicap Handicap",
+      "odds": 1.2,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Albacete Balompié vs. RCD Mallorca",
+      "bet": "Under 2.5 Total",
+      "odds": 1.77,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Aberdeen FC vs. Celtic FC",
+      "bet": "Celtic FC to win Result",
+      "odds": 1.5,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Aberdeen FC vs. Celtic FC",
+      "bet": "Celtic FC -1.5 handicap Handicap",
+      "odds": 2.3,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Aberdeen FC vs. Celtic FC",
+      "bet": "Over 2.5 Total",
+      "odds": 1.5,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Persiba Balikpapan vs. Persipura Jayapura",
+      "bet": "Persipura Jayapura to win Result",
+      "odds": 1.52,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Persiba Balikpapan vs. Persipura Jayapura",
+      "bet": "Persiba Balikpapan +1.5 handicap Handicap",
+      "odds": 1.69,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Persiba Balikpapan vs. Persipura Jayapura",
+      "bet": "Over 1.5 Total",
+      "odds": 1.23,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Adhyaksa Bekasi vs. PSIS Semarang",
+      "bet": "PSIS Semarang to win Result",
+      "odds": 1.87,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Adhyaksa Bekasi vs. PSIS Semarang",
+      "bet": "FC Adhyaksa Bekasi +1.5 handicap Handicap",
+      "odds": 1.42,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Adhyaksa Bekasi vs. PSIS Semarang",
+      "bet": "Under 2.5 Total",
+      "odds": 2.13,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "ACF Fiorentina vs. Bologna FC 1909",
+      "bet": "ACF Fiorentina to win Result",
+      "odds": 2.2,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "ACF Fiorentina vs. Bologna FC 1909",
+      "bet": "Bologna FC 1909 +1.5 handicap Handicap",
+      "odds": 1.29,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "ACF Fiorentina vs. Bologna FC 1909",
+      "bet": "Under 2.5 Total",
+      "odds": 2.06,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "SC Delhi vs. Churchill Brothers SC",
+      "bet": "SC Delhi to win Result",
+      "odds": 2.08,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "SC Delhi vs. Churchill Brothers SC",
+      "bet": "Churchill Brothers SC +1.5 handicap Handicap",
+      "odds": 1.35,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "SC Delhi vs. Churchill Brothers SC",
+      "bet": "Over 2.5 Total",
+      "odds": 1.77,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Inter Milano U23 vs. S.S.D. Casarano Calcio",
+      "bet": "Inter Milano U23 to win Result",
+      "odds": 1.9,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Inter Milano U23 vs. S.S.D. Casarano Calcio",
+      "bet": "S.S.D. Casarano Calcio +1.5 handicap Handicap",
+      "odds": 1.4,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Inter Milano U23 vs. S.S.D. Casarano Calcio",
+      "bet": "Over 2.5 Total",
+      "odds": 1.85,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "NEC vs. ADO Den Haag",
+      "bet": "NEC to win Result",
+      "odds": 1.53,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "NEC vs. ADO Den Haag",
+      "bet": "ADO Den Haag +1.5 handicap Handicap",
+      "odds": 1.74,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "NEC vs. ADO Den Haag",
+      "bet": "Over 2.5 Total",
+      "odds": 1.44,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Vizela vs. FC Penafiel",
+      "bet": "Draw Result",
+      "odds": 3.64,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Vizela vs. FC Penafiel",
+      "bet": "FC Penafiel +1.5 handicap Handicap",
+      "odds": 1.25,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "FC Vizela vs. FC Penafiel",
+      "bet": "Under 2.5 Total",
+      "odds": 1.87,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Racing Club de Ferrol vs. Zamora CF",
+      "bet": "Racing Club de Ferrol to win Result",
+      "odds": 2.17,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Racing Club de Ferrol vs. Zamora CF",
+      "bet": "Zamora CF +1.5 handicap Handicap",
+      "odds": 1.28,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Racing Club de Ferrol vs. Zamora CF",
+      "bet": "Under 2.5 Total",
+      "odds": 1.79,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Buriram United vs. Lamphun Warriors FC",
+      "bet": "Buriram United to win Result",
+      "odds": 1.29,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Buriram United vs. Lamphun Warriors FC",
+      "bet": "Buriram United -1.5 handicap Handicap",
+      "odds": 1.77,
+      "result": "won"
+    },
+    {
+      "date": "20.12",
+      "match": "Buriram United vs. Lamphun Warriors FC",
+      "bet": "Under 3.5 Total",
+      "odds": 1.79,
+      "result": "lost"
+    },
+    {
+      "date": "20.12",
+      "match": "Chonburi FC vs. Ayutthaya United FC",
+      "bet": "Ayutthaya United FC +1.5 handicap Handicap",
+      "odds": 1.38,
+      "result": "won"
+    }
+  ]
+}

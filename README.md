@@ -1,6 +1,6 @@
-# PrognosX Remote MCP Server — Examples
+# PrognosX Remote MCP Server — Examples & 5-AI Benchmark Dataset
 
-Connect Claude, ChatGPT, Cursor, Windsurf, VS Code, or any MCP-compatible client to the free **[PrognosX Remote Streamable HTTP MCP Server](https://prognosx.com/en/mcp)** for live Polymarket sports market data, wallet calibration audits, and daily sports analytics alongside our public **5-AI Sports Forecast Benchmark** (Grok, Claude, ChatGPT, DeepSeek, Gemini + PrognosX consensus model).
+Connect **Cline, Claude, ChatGPT, Cursor, Windsurf, VS Code**, or any MCP-compatible client to the free **[PrognosX Remote Streamable HTTP MCP Server](https://prognosx.com/en/mcp)** for live Polymarket sports market data, wallet calibration audits, and daily sports analytics alongside our open **5-AI Sports Prediction Benchmark** (**ChatGPT, Claude, DeepSeek, Grok, Gemini** + PrognosX consensus model).
 
 - **Remote Endpoint:** `https://prognosx.com/mcp`
 - **Transport:** Streamable HTTP (no local installation or Node/Python runtime required)
@@ -15,7 +15,28 @@ Connect Claude, ChatGPT, Cursor, Windsurf, VS Code, or any MCP-compatible client
 
 ## Quick Start
 
-### 1. Cursor / Windsurf / VS Code
+### 1. Cline (One-Click / CLI)
+
+See [`llms-install.md`](./llms-install.md) or run:
+
+```bash
+cline mcp add prognosx https://prognosx.com/mcp --transport streamableHttp --yes
+```
+
+Or add to `cline_mcp_settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "prognosx": {
+      "url": "https://prognosx.com/mcp",
+      "transportType": "streamableHttp"
+    }
+  }
+}
+```
+
+### 2. Cursor / Windsurf / VS Code
 
 Add to your MCP config (`~/.cursor/mcp.json`, `.vscode/mcp.json`, or Windsurf MCP settings):
 
@@ -29,13 +50,13 @@ Add to your MCP config (`~/.cursor/mcp.json`, `.vscode/mcp.json`, or Windsurf MC
 }
 ```
 
-### 2. Claude Code CLI
+### 3. Claude Code CLI
 
 ```bash
 claude mcp add --transport http prognosx https://prognosx.com/mcp
 ```
 
-### 3. Claude Desktop / Claude Web
+### 4. Claude Desktop / Claude Web
 
 Open **Settings → Connectors → Add custom connector** and enter:
 
@@ -43,7 +64,7 @@ Open **Settings → Connectors → Add custom connector** and enter:
 https://prognosx.com/mcp
 ```
 
-### 4. Direct JSON-RPC `curl` Example (`initialize`)
+### 5. Direct JSON-RPC `curl` Example (`initialize`)
 
 ```bash
 curl -sS -X POST https://prognosx.com/mcp \
@@ -63,7 +84,7 @@ curl -sS -X POST https://prognosx.com/mcp \
 
 ---
 
-## Available MCP Tools (10)
+## Available MCP Tools (11)
 
 | Tool | Description |
 | :--- | :--- |
@@ -77,6 +98,20 @@ curl -sS -X POST https://prognosx.com/mcp \
 | `watchlist_brief` | Stateless brief for up to 5 teams (next/live fixture, 24h price move, big money) |
 | `match_of_the_day` | Open daily featured fixture with the largest bet, side, stake, and price |
 | `pick_of_the_day` | Daily open pick with its rolling 30-day public track record |
+| `create_snapshot_link` | Saves a shareable public snapshot of a match over the last 15 min – 24 h |
+
+---
+
+## Open 5-AI Sports Prediction Benchmark Dataset (`dataset/`)
+
+This repository also ships the verified **PrognosX 5-AI Sports Prediction Benchmark vs Polymarket (v1.0.0)** under `dataset/` (CC-BY-4.0), extracted directly from our live public ledger at [prognosx.com/en/ai-record](https://prognosx.com/en/ai-record):
+
+- `dataset/prognosx_5ai_benchmark.csv` — 40 rows comparing **ChatGPT, Claude, DeepSeek, Grok, and Gemini** against pre-match Polymarket prices on Brier score and logLoss across **1,667 settled matches** (Football 1X2, Basketball, NBA, Hockey, NHL, Tennis, Esports).
+- `dataset/prognosx_5ai_leaderboard.csv` — Head-to-head 5-AI Football Leaderboard on 133 identical settled matches (Dec 13–21, 2026).
+- `dataset/prognosx_settled_picks_recent.csv` — 120 most recent settled AI analyst picks with odds and results.
+- `dataset/prognosx_5ai_benchmark.json` — Complete structured JSON bundle.
+- `dataset/prognosx_5ai_analysis.ipynb` — Ready-to-run Jupyter notebook reproducing all rankings and Brier-delta charts.
+- `dataset/prognosx_5ai_benchmark_report.md` — Full empirical methodology report.
 
 ---
 
